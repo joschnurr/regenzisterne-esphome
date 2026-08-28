@@ -1,122 +1,128 @@
-<svg width="980" height="700" viewBox="0 0 980 700" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, Arial, sans-serif">
-  <rect width="980" height="700" fill="#ffffff"/>
-  <text x="490" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#212121">Verdrahtung Zisternen-ESP (NodeMCU): HC-SR04 + XDB401-Heizungsdruck</text>
-  <text x="490" y="58" text-anchor="middle" font-size="12" fill="#666">Stand 20.08.2026 — Aderfarben lt. beigelegtem Datenblatt (docs/xdb401-datenblatt-i2c.pdf)</text>
+<svg width="1000" height="820" viewBox="0 0 1000 820" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="1000" height="820" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#212121">Verdrahtung Zisternen-ESP (NodeMCU v2): HC-SR04 + XDB401-Heizungsdruck</text>
+  <text x="500" y="56" text-anchor="middle" font-size="12" fill="#666">Stand 28.08.2026 — Pinpositionen wie auf dem NodeMCU-v2-Pinout · Aderfarben lt. XDB401-Datenblatt · KEINE externen Pull-ups nötig</text>
 
-  <!-- NodeMCU -->
-  <rect x="400" y="120" width="180" height="440" rx="10" fill="#263238" stroke="#000"/>
-  <text x="490" y="148" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">NodeMCU</text>
-  <text x="490" y="166" text-anchor="middle" font-size="11" fill="#b0bec5">ESP8266 · regenzisterne</text>
-  <rect x="468" y="548" width="44" height="14" fill="#90a4ae"/>
-  <text x="490" y="580" text-anchor="middle" font-size="10" fill="#666">Micro-USB</text>
+  <!-- ================= NodeMCU-Board ================= -->
+  <rect x="430" y="100" width="180" height="540" rx="10" fill="#263238" stroke="#000"/>
+  <text x="520" y="126" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">NodeMCU v2</text>
+  <text x="520" y="627" text-anchor="middle" font-size="10" fill="#b0bec5">USB-Buchse unten</text>
 
-  <!-- Pins links: VIN, GND, D2, D1 (zweizeilig, keine Kollisionen) -->
-  <rect x="392" y="194" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="415" y="204" font-size="13" fill="#ffffff">VIN</text>
-  <text x="415" y="218" font-size="9" fill="#b0bec5">5 V</text>
-  <rect x="392" y="254" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="415" y="264" font-size="13" fill="#ffffff">GND</text>
-  <rect x="392" y="314" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="415" y="324" font-size="13" fill="#ffffff">D2</text>
-  <text x="415" y="338" font-size="9" fill="#b0bec5">GPIO4</text>
-  <rect x="392" y="374" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="415" y="384" font-size="13" fill="#ffffff">D1</text>
-  <text x="415" y="398" font-size="9" fill="#b0bec5">GPIO5</text>
+  <!-- rechte Pinreihe (positionsgetreu von oben nach unten) -->
+  <!-- y = 150 + i*32: D0,D1,D2,D3,D4,3V3,GND,D5,D6,D7,D8,RX,TX,GND,3V3 -->
+  <g font-size="12">
+    <rect x="604" y="144" width="12" height="12" fill="#546e7a"/><text x="596" y="154" text-anchor="end" fill="#78909c">D0</text>
+    <rect x="604" y="176" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="596" y="186" text-anchor="end" fill="#ffffff" font-weight="bold">D1</text>
+    <rect x="604" y="208" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="596" y="218" text-anchor="end" fill="#ffffff" font-weight="bold">D2</text>
+    <rect x="604" y="240" width="12" height="12" fill="#546e7a"/><text x="596" y="250" text-anchor="end" fill="#78909c">D3</text>
+    <rect x="604" y="272" width="12" height="12" fill="#546e7a"/><text x="596" y="282" text-anchor="end" fill="#78909c">D4</text>
+    <rect x="604" y="304" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="596" y="314" text-anchor="end" fill="#ffffff" font-weight="bold">3V3</text>
+    <rect x="604" y="336" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="596" y="346" text-anchor="end" fill="#ffffff" font-weight="bold">GND</text>
+    <rect x="604" y="368" width="12" height="12" fill="#546e7a"/><text x="596" y="378" text-anchor="end" fill="#78909c">D5</text>
+    <rect x="604" y="400" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="596" y="410" text-anchor="end" fill="#ffffff" font-weight="bold">D6</text>
+    <rect x="604" y="432" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="596" y="442" text-anchor="end" fill="#ffffff" font-weight="bold">D7</text>
+    <rect x="604" y="464" width="12" height="12" fill="#546e7a"/><text x="596" y="474" text-anchor="end" fill="#78909c">D8</text>
+    <rect x="604" y="496" width="12" height="12" fill="#546e7a"/><text x="596" y="506" text-anchor="end" fill="#78909c">RX</text>
+    <rect x="604" y="528" width="12" height="12" fill="#546e7a"/><text x="596" y="538" text-anchor="end" fill="#78909c">TX</text>
+    <rect x="604" y="560" width="12" height="12" fill="#546e7a"/><text x="596" y="570" text-anchor="end" fill="#78909c">GND</text>
+    <rect x="604" y="592" width="12" height="12" fill="#546e7a"/><text x="596" y="602" text-anchor="end" fill="#78909c">3V3</text>
+  </g>
+  <!-- GPIO-Hinweise an den benutzten rechten Pins (innen) -->
+  <g font-size="9" fill="#b0bec5">
+    <text x="566" y="186" text-anchor="end">GPIO5 · ECHO</text>
+    <text x="566" y="218" text-anchor="end">GPIO4 · TRIG</text>
+    <text x="566" y="410" text-anchor="end">GPIO12 = SDA hier!</text>
+    <text x="566" y="442" text-anchor="end">GPIO13 = SCL hier!</text>
+  </g>
 
-  <!-- Pins rechts: 3V3, GND, D6, D7 -->
-  <rect x="576" y="194" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="565" y="204" text-anchor="end" font-size="13" fill="#ffffff">3V3</text>
-  <rect x="576" y="254" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="565" y="264" text-anchor="end" font-size="13" fill="#ffffff">GND</text>
-  <rect x="576" y="314" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="565" y="324" text-anchor="end" font-size="13" fill="#ffffff">D6</text>
-  <text x="565" y="338" text-anchor="end" font-size="9" fill="#b0bec5">GPIO12</text>
-  <rect x="576" y="374" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="565" y="384" text-anchor="end" font-size="13" fill="#ffffff">D7</text>
-  <text x="565" y="398" text-anchor="end" font-size="9" fill="#b0bec5">GPIO13</text>
+  <!-- linke Pinreihe (positionsgetreu; nur GND + Vin werden genutzt) -->
+  <g font-size="12">
+    <rect x="424" y="144" width="12" height="12" fill="#546e7a"/><text x="444" y="154" fill="#78909c">A0</text>
+    <rect x="424" y="176" width="12" height="12" fill="#546e7a"/><text x="444" y="186" fill="#78909c">RSV</text>
+    <rect x="424" y="208" width="12" height="12" fill="#546e7a"/><text x="444" y="218" fill="#78909c">RSV</text>
+    <rect x="424" y="240" width="12" height="12" fill="#546e7a"/><text x="444" y="250" fill="#78909c">SD3</text>
+    <rect x="424" y="272" width="12" height="12" fill="#546e7a"/><text x="444" y="282" fill="#78909c">SD2</text>
+    <rect x="424" y="304" width="12" height="12" fill="#546e7a"/><text x="444" y="314" fill="#78909c">SD1</text>
+    <rect x="424" y="336" width="12" height="12" fill="#546e7a"/><text x="444" y="346" fill="#78909c">CMD</text>
+    <rect x="424" y="368" width="12" height="12" fill="#546e7a"/><text x="444" y="378" fill="#78909c">SD0</text>
+    <rect x="424" y="400" width="12" height="12" fill="#546e7a"/><text x="444" y="410" fill="#78909c">CLK</text>
+    <rect x="424" y="432" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="444" y="442" fill="#ffffff" font-weight="bold">GND</text>
+    <rect x="424" y="464" width="12" height="12" fill="#546e7a"/><text x="444" y="474" fill="#78909c">3V3</text>
+    <rect x="424" y="496" width="12" height="12" fill="#546e7a"/><text x="444" y="506" fill="#78909c">EN</text>
+    <rect x="424" y="528" width="12" height="12" fill="#546e7a"/><text x="444" y="538" fill="#78909c">RST</text>
+    <rect x="424" y="560" width="12" height="12" fill="#546e7a"/><text x="444" y="570" fill="#78909c">GND</text>
+    <rect x="424" y="592" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="444" y="602" fill="#ffffff" font-weight="bold">Vin</text>
+  </g>
+  <text x="444" y="613" font-size="9" fill="#b0bec5">5 V</text>
 
-  <!-- HC-SR04 -->
-  <rect x="70" y="170" width="210" height="260" rx="8" fill="#eceff1" stroke="#607d8b"/>
-  <text x="175" y="196" text-anchor="middle" font-size="14" font-weight="bold" fill="#37474f">HC-SR04 (Zisterne)</text>
-  <circle cx="125" cy="248" r="30" fill="#cfd8dc" stroke="#607d8b"/>
-  <circle cx="225" cy="248" r="30" fill="#cfd8dc" stroke="#607d8b"/>
-  <text x="125" y="253" text-anchor="middle" font-size="12" fill="#455a64">T</text>
-  <text x="225" y="253" text-anchor="middle" font-size="12" fill="#455a64">R</text>
-  <rect x="274" y="294" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="268" y="304" text-anchor="end" font-size="12" fill="#37474f">VCC</text>
-  <rect x="274" y="324" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="268" y="334" text-anchor="end" font-size="12" fill="#37474f">TRIG</text>
-  <rect x="274" y="354" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="268" y="364" text-anchor="end" font-size="12" fill="#37474f">ECHO</text>
-  <rect x="274" y="384" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="268" y="394" text-anchor="end" font-size="12" fill="#37474f">GND</text>
+  <!-- ================= HC-SR04 (links) ================= -->
+  <rect x="60" y="150" width="210" height="240" rx="8" fill="#eceff1" stroke="#607d8b"/>
+  <text x="165" y="176" text-anchor="middle" font-size="14" font-weight="bold" fill="#37474f">HC-SR04 (Zisterne)</text>
+  <text x="165" y="192" text-anchor="middle" font-size="10" fill="#78909c">unverändert · Beispielfarben</text>
+  <circle cx="120" cy="235" r="26" fill="#cfd8dc" stroke="#607d8b"/>
+  <circle cx="210" cy="235" r="26" fill="#cfd8dc" stroke="#607d8b"/>
+  <g font-size="12" fill="#37474f">
+    <rect x="264" y="284" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="258" y="294" text-anchor="end">VCC (5 V)</text>
+    <rect x="264" y="314" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="258" y="324" text-anchor="end">TRIG</text>
+    <rect x="264" y="344" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="258" y="354" text-anchor="end">ECHO</text>
+    <rect x="264" y="374" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="258" y="384" text-anchor="end">GND</text>
+  </g>
+  <!-- Leitungen HC-SR04: TRIG/ECHO oben herum zur RECHTEN Reihe (D2/D1) -->
+  <path d="M276,350 H320 V82 H700 V182 H616" fill="none" stroke="#00acc1" stroke-width="3"/>
+  <path d="M276,320 H340 V96 H680 V214 H616" fill="none" stroke="#43a047" stroke-width="3"/>
+  <path d="M276,290 H380 V598 H424" fill="none" stroke="#e53935" stroke-width="3"/>
+  <path d="M276,380 H360 V438 H424" fill="none" stroke="#757575" stroke-width="3"/>
 
-  <!-- Leitungen HC-SR04 -->
-  <path d="M286,300 H340 V200 H392" fill="none" stroke="#e53935" stroke-width="3"/>
-  <path d="M286,330 H350 V320 H392" fill="none" stroke="#43a047" stroke-width="3"/>
-  <path d="M286,360 H355 V380 H392" fill="none" stroke="#1e88e5" stroke-width="3"/>
-  <path d="M286,390 H330 V260 H392" fill="none" stroke="#212121" stroke-width="3"/>
+  <!-- ================= XDB401 (rechts) ================= -->
+  <rect x="740" y="270" width="200" height="215" rx="10" fill="#eceff1" stroke="#607d8b"/>
+  <text x="840" y="294" text-anchor="middle" font-size="14" font-weight="bold" fill="#37474f">XDB401</text>
+  <text x="840" y="310" text-anchor="middle" font-size="11" fill="#455a64">SUP 3,3 V I2C · 0–5 bar · Adresse fest 0x7F</text>
+  <g font-size="12" font-weight="bold" fill="#37474f">
+    <rect x="734" y="304" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="756" y="314">V+ = BRAUN</text>
+    <rect x="734" y="336" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="756" y="346">GND = BLAU</text>
+    <rect x="734" y="400" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="756" y="410">SDA = WEISS</text>
+    <rect x="734" y="432" width="12" height="12" fill="#ffca28" stroke="#795548"/><text x="756" y="442">SCL = SCHWARZ</text>
+  </g>
+  <text x="756" y="376" font-size="10.5" fill="#2e7d32" font-weight="bold">Pull-ups im Sensor eingebaut —</text>
+  <text x="756" y="389" font-size="10.5" fill="#2e7d32" font-weight="bold">KEINE externen Widerstände!</text>
+  <rect x="790" y="485" width="100" height="22" fill="#b0bec5" stroke="#607d8b"/>
+  <rect x="812" y="507" width="56" height="34" fill="#cfd8dc" stroke="#607d8b"/>
+  <line x1="812" y1="514" x2="868" y2="514" stroke="#90a4ae"/>
+  <line x1="812" y1="522" x2="868" y2="522" stroke="#90a4ae"/>
+  <line x1="812" y1="530" x2="868" y2="530" stroke="#90a4ae"/>
+  <text x="840" y="558" text-anchor="middle" font-size="10.5" fill="#666">G1/4″ → Heizkreis (T-Stück/KFE,</text>
+  <text x="840" y="571" text-anchor="middle" font-size="10.5" fill="#666">Wassersackrohr, Dichtring)</text>
 
-  <!-- XDB401: Gehäuse höher, Pins unterhalb des Titelblocks -->
-  <rect x="740" y="180" width="170" height="145" rx="10" fill="#eceff1" stroke="#607d8b"/>
-  <text x="825" y="202" text-anchor="middle" font-size="14" font-weight="bold" fill="#37474f">XDB401</text>
-  <text x="825" y="218" text-anchor="middle" font-size="11" fill="#455a64">SUP 3,3 V I2C · 0–5 bar</text>
-  <text x="825" y="232" text-anchor="middle" font-size="11" fill="#455a64">Adresse fest 0x7F</text>
-  <rect x="734" y="244" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="755" y="254" font-size="12" font-weight="bold" fill="#37474f">V+ (BRAUN)</text>
-  <rect x="734" y="264" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="755" y="274" font-size="12" font-weight="bold" fill="#37474f">GND (BLAU)</text>
-  <rect x="734" y="284" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="755" y="294" font-size="12" font-weight="bold" fill="#37474f">SDA (WEISS)</text>
-  <rect x="734" y="304" width="12" height="12" fill="#ffca28" stroke="#795548"/>
-  <text x="755" y="314" font-size="12" font-weight="bold" fill="#37474f">SCL (SCHWARZ)</text>
-  <rect x="770" y="325" width="110" height="24" fill="#b0bec5" stroke="#607d8b"/>
-  <rect x="795" y="349" width="60" height="38" fill="#cfd8dc" stroke="#607d8b"/>
-  <line x1="795" y1="357" x2="855" y2="357" stroke="#90a4ae"/>
-  <line x1="795" y1="365" x2="855" y2="365" stroke="#90a4ae"/>
-  <line x1="795" y1="373" x2="855" y2="373" stroke="#90a4ae"/>
-  <line x1="795" y1="381" x2="855" y2="381" stroke="#90a4ae"/>
-  <text x="825" y="407" text-anchor="middle" font-size="10.5" fill="#666">G1/4″ → Heizkreis (T-Stück/KFE,</text>
-  <text x="825" y="421" text-anchor="middle" font-size="10.5" fill="#666">Wassersackrohr, Dichtring)</text>
+  <!-- Leitungen XDB401: vier kurze, gerade Wege — Adern in ECHTEN Farben -->
+  <path d="M616,310 H734" fill="none" stroke="#795548" stroke-width="4"/>
+  <path d="M616,342 H734" fill="none" stroke="#1565c0" stroke-width="4"/>
+  <path d="M616,406 H734" fill="none" stroke="#9e9e9e" stroke-width="6"/>
+  <path d="M616,406 H734" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <path d="M616,438 H734" fill="none" stroke="#212121" stroke-width="4"/>
+  <text x="675" y="360" text-anchor="middle" font-size="10" fill="#78909c">D5 bleibt frei</text>
 
-  <!-- Leitungen XDB401 in den ECHTEN Aderfarben (lt. Datenblatt) + optionale Pull-ups -->
-  <!-- V+ braun: 3V3-Pin -> Schiene -> Sensor -->
-  <path d="M588,200 H640" fill="none" stroke="#795548" stroke-width="3"/>
-  <path d="M640,200 V350" fill="none" stroke="#795548" stroke-width="3"/>
-  <path d="M640,250 H734" fill="none" stroke="#795548" stroke-width="3"/>
-  <!-- GND blau -->
-  <path d="M588,260 H700 V270 H734" fill="none" stroke="#1565c0" stroke-width="3"/>
-  <!-- SDA weiss (weisse Ader mit grauer Kontur, sonst unsichtbar) -->
-  <path d="M588,320 H690 V290 H734" fill="none" stroke="#9e9e9e" stroke-width="5"/>
-  <path d="M588,320 H690 V290 H734" fill="none" stroke="#ffffff" stroke-width="2.5"/>
-  <!-- SCL schwarz -->
-  <path d="M588,380 H710 V310 H734" fill="none" stroke="#212121" stroke-width="3"/>
-  <!-- optionale Pull-ups von SDA/SCL zur 3V3-Schiene -->
-  <line x1="640" y1="300" x2="690" y2="300" stroke="#f9a825" stroke-width="3"/>
-  <rect x="652" y="294" width="26" height="12" fill="#ffffff" stroke="#333"/>
-  <text x="665" y="290" text-anchor="middle" font-size="10" fill="#333">4,7 kΩ</text>
-  <line x1="640" y1="350" x2="710" y2="350" stroke="#f9a825" stroke-width="3"/>
-  <rect x="662" y="344" width="26" height="12" fill="#ffffff" stroke="#333"/>
-  <text x="675" y="340" text-anchor="middle" font-size="10" fill="#333">4,7 kΩ</text>
-  <circle cx="640" cy="200" r="3.5" fill="#795548"/>
-  <circle cx="640" cy="250" r="3.5" fill="#795548"/>
-  <circle cx="640" cy="300" r="3.5" fill="#795548"/>
-  <circle cx="640" cy="350" r="3.5" fill="#795548"/>
-  <circle cx="690" cy="300" r="3.5" fill="#f9a825"/>
-  <circle cx="710" cy="350" r="3.5" fill="#f9a825"/>
-  <text x="655" y="378" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2e7d32">Pull-ups: im Sensor eingebaut</text>
-  <text x="655" y="392" text-anchor="middle" font-size="10" fill="#2e7d32">(4,7 kΩ extern optional — Reserve für 2 m)</text>
+  <!-- ================= Warnkasten D1/D2-Falle ================= -->
+  <rect x="60" y="470" width="330" height="120" rx="8" fill="#fdecea" stroke="#c62828"/>
+  <text x="76" y="494" font-size="13" font-weight="bold" fill="#c62828">⚠ Achtung, Pinout-Falle:</text>
+  <text x="76" y="514" font-size="11.5" fill="#5f2120">Standard-Pinouts beschriften D1 als „SCL" und D2 als</text>
+  <text x="76" y="529" font-size="11.5" fill="#5f2120">„SDA" (Arduino-Voreinstellung). HIER NICHT danach</text>
+  <text x="76" y="544" font-size="11.5" fill="#5f2120">verdrahten: D1/D2 gehören dem Ultraschall!</text>
+  <text x="76" y="566" font-size="12" font-weight="bold" fill="#c62828">Drucksensor: Weiß → D6, Schwarz → D7.</text>
+  <text x="76" y="582" font-size="11" fill="#5f2120">(Beide fünf Pins unter dem 3V3/GND-Paar, rechte Reihe.)</text>
 
-  <!-- Legende -->
-  <rect x="70" y="590" width="840" height="92" rx="6" fill="#fafafa" stroke="#ccc"/>
-  <rect x="85" y="608" width="18" height="6" fill="#e53935"/><text x="110" y="616" font-size="12" fill="#333">5 V (HC-SR04)</text>
-  <rect x="235" y="608" width="18" height="6" fill="#43a047"/><text x="260" y="616" font-size="12" fill="#333">TRIG → D2</text>
-  <rect x="350" y="608" width="18" height="6" fill="#1e88e5"/><text x="375" y="616" font-size="12" fill="#333">ECHO → D1</text>
-  <rect x="470" y="608" width="18" height="6" fill="#212121"/><text x="495" y="616" font-size="12" fill="#333">GND HC-SR04 (Dupont-Ader)</text>
-  <text x="85" y="642" font-size="12" font-weight="bold" fill="#333">XDB401-Adern lt. Datenblatt:</text>
-  <rect x="290" y="634" width="18" height="6" fill="#795548"/><text x="315" y="642" font-size="12" fill="#333">Braun = V+ → 3V3 (NICHT 5 V!)</text>
-  <rect x="530" y="634" width="18" height="6" fill="#1565c0"/><text x="555" y="642" font-size="12" fill="#333">Blau = GND</text>
-  <rect x="650" y="634" width="18" height="6" fill="#9e9e9e"/><rect x="652" y="635.5" width="14" height="3" fill="#ffffff"/><text x="675" y="642" font-size="12" fill="#333">Weiß = SDA → D6</text>
-  <rect x="810" y="634" width="18" height="6" fill="#212121"/><text x="835" y="642" font-size="12" fill="#333">Schwarz = SCL → D7</text>
-  <text x="85" y="668" font-size="11.5" font-weight="bold" fill="#c62828">Achtung: Schwarz ist beim XDB401 der Takt (SCL), NICHT Masse — Masse ist die blaue Ader! · I2C 100 kHz, ~2 m CAT5 (SDA+GND, SCL+GND je verdrillt)</text>
+  <!-- ================= Legende ================= -->
+  <rect x="60" y="612" width="880" height="122" rx="6" fill="#fafafa" stroke="#ccc"/>
+  <text x="76" y="636" font-size="12" font-weight="bold" fill="#333">XDB401-Adern (lt. Datenblatt im Repo):</text>
+  <rect x="330" y="628" width="18" height="6" fill="#795548"/><text x="354" y="636" font-size="12" fill="#333">Braun = V+ → 3V3 (NICHT 5 V/Vin!)</text>
+  <rect x="590" y="628" width="18" height="6" fill="#1565c0"/><text x="614" y="636" font-size="12" fill="#333">Blau = GND</text>
+  <rect x="700" y="628" width="18" height="6" fill="#9e9e9e"/><rect x="702" y="629.5" width="14" height="3" fill="#ffffff"/><text x="724" y="636" font-size="12" fill="#333">Weiß = SDA → D6</text>
+  <rect x="60" y="650" width="0" height="0" fill="none"/>
+  <rect x="330" y="650" width="18" height="6" fill="#212121"/><text x="354" y="658" font-size="12" fill="#333">Schwarz = SCL → D7 (Schwarz ist NICHT Masse!)</text>
+  <text x="76" y="682" font-size="12" font-weight="bold" fill="#333">HC-SR04 (Beispielfarben):</text>
+  <rect x="240" y="674" width="18" height="6" fill="#e53935"/><text x="264" y="682" font-size="12" fill="#333">VCC → Vin (5 V)</text>
+  <rect x="400" y="674" width="18" height="6" fill="#43a047"/><text x="424" y="682" font-size="12" fill="#333">TRIG → D2</text>
+  <rect x="520" y="674" width="18" height="6" fill="#00acc1"/><text x="544" y="682" font-size="12" fill="#333">ECHO → D1</text>
+  <rect x="650" y="674" width="18" height="6" fill="#757575"/><text x="674" y="682" font-size="12" fill="#333">GND → GND</text>
+  <text x="76" y="708" font-size="11.5" fill="#333">~2 m CAT5 zum XDB401: SDA+GND und SCL+GND je als verdrilltes Paar · I2C 100 kHz · Pinout-Referenz: docs/nodemcu-v2-pinout-mischianti.png</text>
+  <text x="76" y="724" font-size="11.5" fill="#333">Prüfung nach dem Anschließen: ESP stromlos → einschalten → Log meldet „Geraet antwortet auf 0x7F", danach kommen alle 30 s Druckwerte.</text>
 </svg>

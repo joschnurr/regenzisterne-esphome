@@ -176,18 +176,30 @@ Transmitters. Am 20.08.2026 gegen Firmware und Plan geprüft, Ergebnis:
 
 ![Verdrahtung Zisternen-ESP: HC-SR04 + XDB401](anschlussplan-verdrahtung.svg)
 
-*Grafisches Anschlussbild (SVG) — links der vorhandene Ultraschall, rechts der neue Drucktransmitter. Textfassung darunter.*
+*Grafisches Anschlussbild (SVG, Stand 28.08.2026) — Pinleisten positionsgetreu zum NodeMCU-v2-Pinout,
+links der vorhandene Ultraschall, rechts der Drucktransmitter, ohne externe Pull-ups. Textfassung darunter.*
 
 ```
    XDB401 (SUP 3,3 V I2C)                    NodeMCU (regenzisterne)
    ──────────────────────                    ───────────────────────
    V+  (BRAUN)   ──────────────────────────  3V3
    GND (BLAU)    ──────────────────────────  GND
-   SDA (WEISS)   ──────────────┬───────────  D6  (GPIO12)
-                               └─[4,7 kΩ]──  3V3   (optional, s. Pull-ups)
-   SCL (SCHWARZ) ──────────────┬───────────  D7  (GPIO13)
-                               └─[4,7 kΩ]──  3V3   (optional)
+   SDA (WEISS)   ──────────────────────────  D6  (GPIO12)
+   SCL (SCHWARZ) ──────────────────────────  D7  (GPIO13)
 ```
+
+> **Merkhilfe am Board:** Alle vier Anschlüsse liegen in der **rechten Pinreihe direkt
+> untereinander** — 3V3, GND, dann ein freier Pin (D5), dann D6 und D7.
+
+### Pinout-Referenz (und ihre Falle)
+
+![NodeMCU-v2-Pinout](nodemcu-v2-pinout-mischianti.png)
+
+*Pinout: [mischianti.org](https://mischianti.org/nodemcu-v2-and-v2-1-high-resolution-pinout-and-specs/), Lizenz CC BY-NC-ND.*
+
+> ⚠️ **Nicht nach den blauen „SCL/SDA"-Kästchen dieses Pinouts verdrahten!** Sie markieren die
+> Arduino-*Standard*-I2C-Pins **D1/D2** — in diesem Projekt sind D1/D2 vom **Ultraschall** belegt
+> (ECHO/TRIG), der I2C-Bus liegt bewusst auf **D6 (SDA) / D7 (SCL)**.
 
 | Sensorader (lt. Datenblatt) | Signal | NodeMCU-Pin | Hinweis |
 |---|---|---|---|
@@ -198,10 +210,10 @@ Transmitters. Am 20.08.2026 gegen Firmware und Plan geprüft, Ergebnis:
 
 - **Aderfarben: erledigt.** Die Belegung stammt aus dem beigelegten Datenblatt (Tabelle oben),
   nicht mehr aus Erfahrungswerten. Vor dem Einschalten trotzdem einmal gegen das PDF gegenlesen.
-- **Pull-ups: laut Datenblatt im Sensor eingebaut**, externe sind nicht nötig. Die ursprünglich
-  geplanten 2× 4,7 kΩ (SDA→3V3, SCL→3V3 am ESP-Ende) **dürfen bleiben bzw. sind die Reserve,
-  falls die 2-m-Leitung zickt** — parallel zu den internen ergeben sie einfach einen kräftigeren
-  Pull-up, das schadet bei 3,3 V/100 kHz nicht.
+- **Pull-ups: laut Datenblatt im Sensor eingebaut — es werden KEINE externen Widerstände
+  bestückt** (so zeigt es auch das Anschlussbild). Nur falls die 2-m-Leitung im Betrieb je
+  zicken sollte, wären 2× 4,7 kΩ (SDA→3V3, SCL→3V3 am ESP-Ende) die Nachrüst-Reserve —
+  parallel zu den internen schaden sie bei 3,3 V/100 kHz nicht.
 - **Leitung (~2 m): CAT5**, ein verdrilltes Paar für SDA+GND, eines für SCL+GND, Rest ungenutzt
   (oder V+/GND doppelt). Nicht parallel zur Heizungspumpe/Netzleitungen legen.
 - **Mechanik/Sicherheit** (unverändert von oben): Abgriff am KFE-Hahn/T-Stück, **Wassersackrohr**
@@ -210,7 +222,7 @@ Transmitters. Am 20.08.2026 gegen Firmware und Plan geprüft, Ergebnis:
 
 ## Inbetriebnahme (Reihenfolge)
 
-1. ESP **stromlos** machen, Sensor nach Plan anschließen (Pull-ups nicht vergessen).
+1. ESP **stromlos** machen, Sensor nach Plan anschließen (ohne externe Pull-ups).
 2. ESP einschalten → im ESPHome-Log (`Dashboard → regenzisterne → Logs`) muss der I2C-Scan
    **0x7F** melden; danach liefert `sensor.regenzisterne_heizungsdruck` alle 30 s Werte
    (offen/drucklos ≈ 0,0 bar).
