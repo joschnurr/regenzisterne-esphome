@@ -12,3 +12,7 @@ secrets.yaml
 # Betriebs-/Sicherungsdateien des Dashboards, nie ins Repo.
 *.log
 *.bak*
+
+# Weitere Geräte im selben ESPHome-Ordner gehören in ihre eigenen Repos
+# (Tesvor X500: joschnurr/tesvor-x500-homeassistant).
+tesvor-*.yaml
