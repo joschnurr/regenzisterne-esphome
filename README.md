@@ -73,3 +73,7 @@ opencistern zeigte auf `http://<ESP>/cfg` WLAN- und MQTT-Passwort im Klartext an
 WLAN. Solange der alte ESP läuft, besteht das Leck fort — ein Grund, den Wechsel nicht zu lange
 liegenzulassen. Das ESPHome-Image (`*.bin`) enthält ebenfalls das WLAN-Passwort und ist daher per
 `.gitignore` vom Repo ausgeschlossen; nicht weitergeben.
+
+## Lizenz
+
+MIT – siehe [LICENSE](LICENSE).
