@@ -30,6 +30,7 @@ logger:
 
 ota:
   - platform: esphome    # drahtlose Updates ab dem zweiten Mal — kein USB mehr nötig
+    password: !secret regenzisterne__ota_password
 
 wifi:
   ssid: !secret wifi_ssid
@@ -44,6 +45,8 @@ mqtt:
   broker: 192.168.178.11 # Mosquitto auf der Gbox über die LAN-IP (der ESP ist im WLAN, nicht im
                          # Docker-Netz — 172.10.10.10 wäre von hier nicht erreichbar).
   discovery: true        # Home-Assistant-Autodiscovery: Gerät + Entitäten erscheinen von selbst.
+  username: !secret mqtt_username   # seit 20.11.2026 Pflicht (Mosquitto ohne anonym)
+  password: !secret mqtt_password
 
 # --- Heizungsdruck (XDB401, I2C) — Ausbau 15.08.2026, docs/ausbau-heizungsdruck.md ------------
 # XDB401-Drucktransmitter (SUP 3,3-V-I2C-Variante, 0–0,5 MPa = 0–5 bar relativ) am Heizkreis,
@@ -52,6 +55,9 @@ mqtt:
 # 20.08.2026): Pull-ups sind im Sensor EINGEBAUT (externe 4,7 kΩ nur als Reserve für die 2 m);
 # Aderfarben braun=V+, blau=GND, weiss=SDA, SCHWARZ=SCL — schwarz ist NICHT Masse!
 # Adresse ist fest 0x7F (nur ein XDB401 je Bus möglich).
+# WICHTIG (gelernt 29.08.2026): Nach jedem Umklemmen am Sensor den ESP STROMLOS neu starten —
+# die xdb401-Komponente wird bei leerem Bus einmalig als "failed" markiert und bleibt stumm,
+# bis das Geraet neu bootet (sie loggt dann auch nichts mehr).
 i2c:
   sda: GPIO12          # D6
   scl: GPIO13          # D7
@@ -141,11 +147,19 @@ sensor:
       accuracy_decimals: 2
       filters:
         - multiply: 0.00001    # Pa -> bar
+        # Zweipunkt-Abgleich gegen das Kessel-Manometer (29.08.2026): drucklos zeigte der
+        # Sensor exakt 0,00; bei Betriebsdruck stand er auf 2,38 bar, das Manometer auf
+        # "ca. 2,5" (Ablese-Schaetzung — bei praeziserer Referenz hier nachjustieren).
+        - calibrate_linear:
+            method: least_squares
+            datapoints:
+              - 0.0 -> 0.0
+              - 2.38 -> 2.5
         - sliding_window_moving_average:
             window_size: 6
             send_every: 1
     temperature:
-      name: "Heizung Sensortemperatur"
+      name: "Sensor Temperatur Heizungsdruck"
       accuracy_decimals: 1
 
 text_sensor:
