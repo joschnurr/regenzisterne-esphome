@@ -8,6 +8,9 @@ an Home Assistant. Überblick: `README.md`, Betrieb und Kalibrierung: `docs/betr
     cp secrets.yaml.example secrets.yaml      # Platzhalter genügen zum Prüfen
     esphome config regenzisterne.yaml
 
+In der Vorlage fehlen derzeit `mqtt_username`, `mqtt_password` und `regenzisterne__ota_password`. Ohne diese drei
+Einträge bricht der Befehl ab.
+
 Eine CI gibt es nicht. `esphome config` prüft nur die Konfiguration, Messwerte zeigt erst das Gerät.
 
 ## Regeln
